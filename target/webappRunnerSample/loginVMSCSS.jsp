@@ -1,10 +1,4 @@
-<%-- 
-    Document   : loginCSS
-    Created on : Sep 19, 2014, 5:58:46 PM
-    Author     : Wei Fa
---%>
-
-<%@page import="org.apache.commons.lang3.StringUtils"%>
+<%@page import="org.apache.commons.lang3.StringUtils"%> 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -18,13 +12,18 @@
 <!-- Optional theme -->
 <link rel="stylesheet" href="css/bootstrap-theme.min.css" media="all">
 <link rel="stylesheet" href="css/styles.css" media="all">
-<link
-	href=' http://fonts.googleapis.com/css?family=Inconsolata|Droid+Sans'
-	rel='stylesheet' type='text/css'>
+
+<!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"
+	type="text/javascript"></script>
+<!-- Include all compiled plugins (below), or include individual files as needed -->
+<script src="js/bootstrap.min.js" type="text/javascript"></script>
 <style type="text/css">
 .navbar-default {
 	background-color: #9b59b6;
 	border-color: #8e44ad;
+	position: relative !important;
 }
 
 .navbar-default .navbar-brand {
@@ -86,33 +85,42 @@
 	color: #ecdbff;
 }
 
-.list{
+.list {
 	background-color: #FFA8A4 !important;
 }
 
+#tableview {
+	width: 80% !important;
+	margin-left: 2% !important;
+}
 
 body {
 	background-color: #F3F3F3;
 }
 </style>
-<nav class="navbar list" role="navigation">
-	<div class="container-fluid">
-	<!-- add links in nav bar if request by client -->
+
+<div class="navbar navbar-inverse navbar-static-top no-print">
+	<div class="dropdown">
+		<button class="btn btn-secondary dropdown-toggle" type="button"
+			id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true"
+			aria-expanded="false">Management Options</button>
+		<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+			<a class="dropdown-item" href="/clientLogin.jsp">Login</a> 
+			<a class="dropdown-item" href="/resetPassword.jsp">Change Password</a> 
+		</div>
 	</div>
-	<!-- /.container-fluid -->
-</nav>
-<!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"
-	type="text/javascript"></script>
-<!-- Include all compiled plugins (below), or include individual files as needed -->
-<script src="js/bootstrap.min.js" type="text/javascript"></script>
+</div>
+
 <title>K11 VMS</title>
 </head>
 <body>
-	<h1 id="k11title">VMS Singapore Wine Vault</h1>
-	<center><b>by K11 SECURITY ENGINEERING</b></center>
-	<br>
+	<div class="container no-print">
+		<h1 id="k11title">Site eServices SSW Pasir Panjang</h1>
+		<center>
+			<b>by K11 SECURITY ENGINEERING</b>
+		</center>
+
+	</div>
 </body>
 
 
