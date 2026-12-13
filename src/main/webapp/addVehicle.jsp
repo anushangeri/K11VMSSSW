@@ -66,35 +66,42 @@
 			<label class="heading">Vehicle Management System - Gate Pass</label>
 			<br> <b>How to use:</b> Please enter Vehicle Details where
 			relevant
+			<br>
+			<small class="text-muted">
+			    <b>Privacy Notice:</b> K11 will no longer collect NRIC or FIN numbers
+			    as part of its visitor registration process, in line with applicable
+			    personal data protection requirements under the PDPA.
+			</small>
+			<br>
 			<%
- String idNo = "SxxxxxxxJ";
- String name = "";
- String status = "required";
- Vehicle v = null;
- ArrayList<Dropdown> vehiclePurpose = new ArrayList<Dropdown>();
- ArrayList<Dropdown> containerSize = new ArrayList<Dropdown>();
- ArrayList<Site> siteDropdown = new ArrayList<Site>();
- if (request.getAttribute("vehicleLatRec") != null) {
- 	v = (Vehicle) request.getAttribute("vehicleLatRec");
- }
- if (request.getAttribute("status") != null) {
- 	status = (String) request.getAttribute("status");
- }
- if (request.getAttribute("vehiclePurpose") != null) {
- 	vehiclePurpose = (ArrayList<Dropdown>) request.getAttribute("vehiclePurpose");
- }
- if (request.getAttribute("containerSize") != null) {
- 	containerSize = (ArrayList<Dropdown>) request.getAttribute("containerSize");
- }
- if (request.getAttribute("siteDropdown") != null) {
- 	siteDropdown = (ArrayList<Site>) request.getAttribute("siteDropdown");
- }
- if (request.getSession(false).getAttribute("usertype") == null
- 		&& request.getSession(false).getAttribute("idNo") != null) {
- 	idNo = (String) request.getSession(false).getAttribute("idNo");
- 	name = (String) request.getSession(false).getAttribute("name");
- }
- %>
+			String idNo = "SxxxxxxxJ";
+			String name = "";
+			String status = "required";
+			Vehicle v = null;
+			ArrayList<Dropdown> vehiclePurpose = new ArrayList<Dropdown>();
+			ArrayList<Dropdown> containerSize = new ArrayList<Dropdown>();
+			ArrayList<Site> siteDropdown = new ArrayList<Site>();
+			if (request.getAttribute("vehicleLatRec") != null) {
+				v = (Vehicle) request.getAttribute("vehicleLatRec");
+			}
+			if (request.getAttribute("status") != null) {
+				status = (String) request.getAttribute("status");
+			}
+			if (request.getAttribute("vehiclePurpose") != null) {
+				vehiclePurpose = (ArrayList<Dropdown>) request.getAttribute("vehiclePurpose");
+			}
+			if (request.getAttribute("containerSize") != null) {
+				containerSize = (ArrayList<Dropdown>) request.getAttribute("containerSize");
+			}
+			if (request.getAttribute("siteDropdown") != null) {
+				siteDropdown = (ArrayList<Site>) request.getAttribute("siteDropdown");
+			}
+			if (request.getSession(false).getAttribute("usertype") == null
+					&& request.getSession(false).getAttribute("idNo") != null) {
+				idNo = (String) request.getSession(false).getAttribute("idNo");
+				name = (String) request.getSession(false).getAttribute("name");
+			}
+			%>
 			<center>
 				<form action="addVehicle" method="post" name="addVehicle"
 					onsubmit="return checkMobileNo()">
@@ -147,13 +154,17 @@
 						</div>
 					</div>
 					<div class="form-row">
-						<div class="form-group col-md-6">
+						<!-- DEVELOPER NOTE: -->
+						<!-- The ID Number field has been removed from the user-facing form -->
+						<!-- as part of personal data handling changes. 
+						So field name still idNo but it is mobileNo value -->
+						<%-- <div class="form-group col-md-6">
 							<label for="idNo">Driver ID Number (身份证号码): </label> <input
 								type="text" class="form-control" name="idNo"
 								oninput="this.value = this.value.toUpperCase()"
 								value="<%=((v == null) ? idNo : v.getIdNo())%>" minlength="4"
 								maxlength="15" <%=status%>>
-						</div>
+						</div> --%>
 						<div class="form-group col-md-6">
 							<label for="mobileNo">Mobile No. (手机号码): </label> <input
 								type="tel" class="form-control" id="mobileNo" name="mobileNo"

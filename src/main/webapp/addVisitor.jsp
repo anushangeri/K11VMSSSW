@@ -111,6 +111,13 @@ function checkMobileNo() {
 			<label class="heading"><%=((request.getAttribute("responseObj") != null) ? request.getAttribute("responseObj") : "")%></label>
 			<br> <label class="heading">Visitor Management System</label> <br>
 			<b>How to use:</b> Please enter Visitor Details.
+			<br>
+			<small class="text-muted">
+			    <b>Privacy Notice:</b> K11 will no longer collect NRIC or FIN numbers
+			    as part of its visitor registration process, in line with applicable
+			    personal data protection requirements under the PDPA.
+			</small>
+			<br>
 			<%
 			String idNo = "SxxxxxxxJ";
 			String name = "";
@@ -157,11 +164,11 @@ function checkMobileNo() {
 								<%=readOnlyStatus%>>
 						</div>
 						<div class="form-group col-md-6">
-							<label for="siteVisiting">Site You Are Visiting (访问地点): </label>
+							<label for="site">Site You Are Visiting (访问地点): </label>
 							<%
 							if (readOnlyStatus.equals("readonly")) {
 							%>
-							<select name="siteVisiting" class="form-control"
+							<select name="site" class="form-control"
 								<%=readOnlyStatus%>>
 								<%
 								for (Site eachSite : siteDropdown) {
@@ -176,7 +183,7 @@ function checkMobileNo() {
 							<%
 							} else {
 							%>
-							<select name="siteVisiting" class="form-control"
+							<select name="site" class="form-control"
 								<%=readOnlyStatus%>>
 								<option style="display:none;"></option>
 								<%
@@ -194,13 +201,30 @@ function checkMobileNo() {
 						</div>
 					</div>
 					<div class="form-row">
-						<div class="form-group col-md-6">
+					<%
+					/*
+					 * DEVELOPER NOTE Dec 12, 2026:
+					 * The ID Number field has been removed from the user-facing form
+					 * as part of authentication and personal data handling changes.
+					 *
+					 * Amendments to the Public Sector (Governance) Act, passed in
+					 * January 2026, reflect evolving approaches to how personal data
+					 * may be shared within government environments.
+					 *
+					 * Furthermore, beginning January 1, 2027, organizations will
+					 * no longer be permitted to use NRIC numbers for authentication.
+					 *
+					 * Mobile number is therefore collected and used as the idNo
+					 * value for backend processing.
+					 */
+					%>
+						<%-- <div class="form-group col-md-6">
 							<label for="idNo">ID Number (ID号码): </label> <input type="text"
 								class="form-control" name="idNo"
 								oninput="this.value = this.value.toUpperCase()"
 								value="<%=((v == null) ? idNo : v.getIdNo())%>" minlength="4"
 								maxlength="15" <%=((v == null) ? "" : "readonly")%>>
-						</div>
+						</div> --%>
 						<div class="form-group col-md-4">
 							<label for="mobileNo">Mobile No. (手机号码): </label> <input
 								type="tel" class="form-control" id="mobileNo" name="mobileNo"

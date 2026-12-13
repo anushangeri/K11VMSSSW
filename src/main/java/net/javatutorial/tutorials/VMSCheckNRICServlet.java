@@ -12,8 +12,22 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang3.StringUtils;
 
-/**
+/*
  * This servlet checks if idType and idNumber matches K11 Staff or K11 Admin
+ *
+ * DEVELOPER NOTE:
+ * The ID Number field has been removed from the user-facing form
+ * as part of authentication and personal data handling changes.
+ *
+ * Amendments to the Public Sector (Governance) Act, passed in
+ * January 2026, reflect evolving approaches to how personal data
+ * may be shared within government environments.
+ *
+ * Furthermore, beginning January 1, 2027, organizations will
+ * no longer be permitted to use NRIC numbers for authentication.
+ *
+ * Mobile number is therefore collected and used as the idNo
+ * value for backend processing.
  */
 public class VMSCheckNRICServlet extends HttpServlet {
 	private static final long serialVersionUID = -4751096228274971485L;
@@ -56,7 +70,7 @@ public class VMSCheckNRICServlet extends HttpServlet {
 				response.sendRedirect("/vehms");
 			}
 			else{
-				responseObj.add("NRIC/FIN is invalid. Please try again: " + idNo);
+				responseObj.add("Invalid Name or Phone Number. Please try again: " + idNo);
 				request.setAttribute("responseObj", responseObj);
 				rd = request.getRequestDispatcher("vmsCheckNRIC.jsp");
 				rd.forward(request, response);
@@ -64,7 +78,7 @@ public class VMSCheckNRICServlet extends HttpServlet {
 				
 		}
 		else{
-			responseObj.add("NRIC/FIN is invalid. Please try again: " + idNo);
+			responseObj.add("Invalid Name or Phone Number. Please try again: " + idNo);
 			request.setAttribute("responseObj", responseObj);
 			rd = request.getRequestDispatcher("vmsCheckNRIC.jsp");
 			rd.forward(request, response);

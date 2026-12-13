@@ -32,8 +32,16 @@
 						class="form-control" name="name"
 						oninput="this.value = this.value.toUpperCase()" required>
 				</div>
+				<!-- DEVELOPER NOTE: -->
+				<!-- The ID Number field has been removed from the user-facing form -->
+				<!-- as part of personal data handling changes. 
+				So field name still idNo but it is mobileNo value -->
 				<div class="form-group col-md-6">
-					<label for="idNo">ID Number (身份证号码): </label> <input type="text"
+					<label for="idNo">Phone Number (手机号码): </label> 
+					<small class="form-text text-muted">
+					    Visitors: Please enter your phone number.
+					</small>
+					<input type="text"
 						class="form-control" name="idNo" id="idNo" placeholder="xxxx" oninput="this.value = this.value.toUpperCase()"
 						minlength="4" maxlength="15" required>
 				</div>

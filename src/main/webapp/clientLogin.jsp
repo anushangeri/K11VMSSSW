@@ -48,7 +48,11 @@
 		<form name="verifyLogin" action="verifyLogin" method="post">
 			<div class="form-row">
 				<div class="form-group col-md-6">
-					<label for="idNo">ID Number: </label> <input type="text"
+					<label for="idNo">Username: </label> 
+					<small class="form-text text-muted">
+					    Clients: Please enter your Username Client Code provided by K11 Admin.
+					</small>
+					<input type="text"
 						class="form-control" name="idNo" id="idNo" placeholder="xxxx" oninput="this.value = this.value.toUpperCase()"
 						minlength="4" maxlength="15" required>
 				</div>

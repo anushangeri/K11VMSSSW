@@ -14,8 +14,22 @@ import javax.servlet.http.HttpServletResponse;
 import net.javatutorial.DAO.VehMSManagerDAO;
 import net.javatutorial.entity.Vehicle;
 
-/**
- * Servlet implementation class AddEmployeeServlet
+/*
+ * Servlet implementation class AddVehicleRecordServlet
+ * 
+ * DEVELOPER NOTE:
+ * The ID Number field has been removed from the user-facing form
+ * as part of authentication and personal data handling changes.
+ *
+ * Amendments to the Public Sector (Governance) Act, passed in
+ * January 2026, reflect evolving approaches to how personal data
+ * may be shared within government environments.
+ *
+ * Furthermore, beginning January 1, 2027, organizations will
+ * no longer be permitted to use NRIC numbers for authentication.
+ *
+ * Mobile number is therefore collected and used as the idNo
+ * value for backend processing.
  */
 public class AddVehicleRecordServlet extends HttpServlet {
 	private static final long serialVersionUID = -4751096228274971485L;
@@ -28,8 +42,11 @@ public class AddVehicleRecordServlet extends HttpServlet {
 		String name = request.getParameter("name").trim();
 		String companyName = request.getParameter("companyName").trim();
 		String idType = null;
-		String idNo = request.getParameter("idNo");
+		//String idNo = request.getParameter("idNo");
 		String mobileNo = request.getParameter("processedMobileNo");
+		// Developer Note: Dec 12, 2026
+        // Assign mobile number to idNo AFTER processing all fields since we cannot collect NRIC/FIN
+        String idNo = request.getParameter("mobileNo");
 		String primeMoverNo = request.getParameter("primeMoverNo");
 		String containerNo = request.getParameter("containerNo");
 		String loadedNoLoaded = request.getParameter("loadedNoLoaded");
