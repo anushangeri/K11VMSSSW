@@ -41,7 +41,7 @@ public class AddVisitorRecordServlet extends HttpServlet {
 		String vmsId = "" + nextVal;
 		String name = request.getParameter("name").trim();
 		String companyName = request.getParameter("companyName").trim();
-		String site = request.getParameter("siteVisiting").trim();
+		String site = request.getParameter("site").trim();
 		String idType = null;
 		// String idNo = request.getParameter("idNo");
 		String mobileNo = request.getParameter("processedMobileNo");
